@@ -393,3 +393,13 @@ ARMORY_PASSWORD=changeme npm run dev
 | Database | SQLite via [Drizzle ORM](https://orm.drizzle.team) + [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) |
 | Runtime | Node.js 22 |
 | Deployment | Docker Compose + GHCR |
+
+---
+
+## License
+
+Armory is free software, licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
+
+You may use, modify, and self-host it freely. If you run a modified version as a network service for others, you must make your modified source code available to its users under the same license.
+
+Copyright (C) 2026 Matsukami7
