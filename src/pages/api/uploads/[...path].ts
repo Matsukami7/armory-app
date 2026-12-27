@@ -68,7 +68,8 @@ export const GET: APIRoute = ({ params, request }) => {
           'Content-Range': `bytes ${start}-${end}/${fileSize}`,
           'Accept-Ranges': 'bytes',
           'Content-Length': String(end - start + 1),
-          'Cache-Control': 'public, max-age=31536000, immutable',
+          'Cache-Control': 'private, max-age=31536000, immutable',
+          'X-Content-Type-Options': 'nosniff',
         },
       });
     }
@@ -81,7 +82,8 @@ export const GET: APIRoute = ({ params, request }) => {
         'Content-Type': contentType,
         'Content-Length': String(fileSize),
         'Accept-Ranges': 'bytes',
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        'Cache-Control': 'private, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
       },
     });
   }
@@ -92,7 +94,8 @@ export const GET: APIRoute = ({ params, request }) => {
     headers: {
       'Content-Type': contentType,
       'Content-Disposition': disposition,
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Cache-Control': 'private, max-age=31536000, immutable',
+      'X-Content-Type-Options': 'nosniff',
     },
   });
 };

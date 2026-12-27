@@ -13,6 +13,11 @@ sqlite.pragma('foreign_keys = ON');
 
 // Auto-migrate on every startup — idempotent, safe to run repeatedly
 sqlite.exec(`
+  CREATE TABLE IF NOT EXISTS auth_sessions (
+    token_hash TEXT PRIMARY KEY,
+    expires_at INTEGER NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS firearms (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -402,6 +407,11 @@ if (!uspsaMatchColumns.includes('firearm_id'))   sqlite.exec("ALTER TABLE uspsa_
 if (!uspsaMatchColumns.includes('ammo_id'))      sqlite.exec("ALTER TABLE uspsa_matches ADD COLUMN ammo_id INTEGER REFERENCES ammo_inventory(id) ON DELETE SET NULL");
 if (!uspsaMatchColumns.includes('rounds_fired')) sqlite.exec("ALTER TABLE uspsa_matches ADD COLUMN rounds_fired INTEGER");
 if (!uspsaMatchColumns.includes('session_id'))   sqlite.exec("ALTER TABLE uspsa_matches ADD COLUMN session_id INTEGER REFERENCES range_sessions(id) ON DELETE SET NULL");
+
+// Consistent copy of the live DB. A plain file copy would miss writes still in the WAL file.
+export async function backupDatabase(destination: string): Promise<void> {
+  await sqlite.backup(destination);
+}
 
 export const db = drizzle(sqlite, { schema });
 export type DB = typeof db;

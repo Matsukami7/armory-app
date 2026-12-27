@@ -364,3 +364,8 @@ export const arBuildParts = sqliteTable('ar_build_parts', {
   photoPath: text('photo_path'),
   createdAt: text('created_at').notNull().default('CURRENT_TIMESTAMP'),
 });
+
+export const authSessions = sqliteTable('auth_sessions', {
+  tokenHash: text('token_hash').primaryKey(), // HMAC of the cookie token — never the token itself
+  expiresAt: integer('expires_at').notNull(), // epoch ms
+});
