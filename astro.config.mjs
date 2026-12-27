@@ -12,10 +12,12 @@ export default defineConfig({
   security: {
     checkOrigin: false,
   },
+  // Astro 7 defaults to 'jsx', which drops the whitespace between inline elements.
+  compressHTML: true,
   vite: {
     plugins: [tailwindcss()],
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         external: ['nodemailer'],
       },
     },
