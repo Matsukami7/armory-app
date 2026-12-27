@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { db } from '../../db';
 import { firearms, ammoInventory, rangeSessions } from '../../db/schema';
+import { isUsingDefaultPassword } from '../../lib/auth';
 import { count } from 'drizzle-orm';
 import { resolve } from 'path';
 import { statSync, existsSync } from 'fs';
@@ -12,7 +13,7 @@ const sessionCount = (await db.select({ c: count() }).from(rangeSessions))[0].c;
 
 const dbPath = process.env.DB_PATH ?? resolve(process.cwd(), 'data/armory.db');
 const dbSize = existsSync(dbPath) ? (statSync(dbPath).size / 1024).toFixed(1) : '?';
-const usingDefault = (process.env.ARMORY_PASSWORD ?? 'changeme') === 'changeme';
+const usingDefault = isUsingDefaultPassword();
 ---
 
 <Layout title="Settings" sub="Backup & configuration">
