@@ -4,7 +4,7 @@ All notable changes to Armory are documented here.
 
 ---
 
-## [Unreleased]
+## [1.9.0] — 2026-12-27
 
 **Everyone is signed out once by this update.** If a script calls Armory with a saved session cookie, give it a new one; sessions now end after 30 days.
 
@@ -13,6 +13,7 @@ All notable changes to Armory are documented here.
 - **Login attempts are limited.** Ten failures from one address block further attempts for 15 minutes.
 - **Uploaded files are no longer marked as publicly cacheable.** If a CDN or caching proxy sits in front of Armory, purge its cache after updating.
 - **A blank `ARMORY_PASSWORD` no longer allows a blank login.** It falls back to the default password, with the usual warning banner.
+- **Updated to Astro 7**, which clears all critical security advisories in Armory's dependencies.
 
 ### Fixed
 - **Database backups and downloads could miss recent changes.** They are now complete snapshots. Make a new backup after updating.
