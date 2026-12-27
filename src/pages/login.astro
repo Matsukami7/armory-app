@@ -36,7 +36,7 @@ const error = Astro.url.searchParams.get('error');
 
       {error && (
         <div style="font-size:0.8125rem;color:#f87171;padding:0.625rem;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:0.5rem">
-          {error === 'wrong' ? 'Incorrect password.' : 'Something went wrong.'}
+          {error === 'wrong' ? 'Incorrect password.' : error === 'locked' ? 'Too many failed attempts. Try again in 15 minutes.' : 'Something went wrong.'}
         </div>
       )}
 

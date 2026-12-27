@@ -288,6 +288,7 @@ data/
     footage/
     documents/
     builds/
+  session-secret     — Signs login sessions (auto-created; keep private)
   backup-config.json — Backup destinations (auto-created; keep private)
 ```
 
@@ -300,7 +301,9 @@ cp -r /path/to/backup/data ./data
 docker compose up -d
 ```
 
-You can also download the database directly from the **Settings** page, or configure automated backups to a local path or S3-compatible destination (Settings → Backup).
+You can also download the database directly from the **Settings** page, or send backups to a local path or S3-compatible destination (Settings → Backup). Those include the database and everything in `uploads/`. The Settings page download is the database only.
+
+**To restore a single `.db` backup:** stop the container, delete `data/armory.db-wal` and `data/armory.db-shm` if they exist, replace `data/armory.db` with the backup, then start the container. If the backup destination has an `uploads/` folder, copy it to `data/uploads/`.
 
 ---
 
@@ -377,7 +380,8 @@ ARMORY_PASSWORD=changeme npm run dev
 
 - Designed for **local network use**. No multi-user support.
 - If exposed to the internet, use a reverse proxy with HTTPS.
-- Session cookie is `HttpOnly`, `SameSite=Strict`, 30-day expiry.
+- Session cookie is `HttpOnly`, `SameSite=Strict`, 30-day expiry. Logging out ends that session; changing `ARMORY_PASSWORD` ends all of them.
+- Ten failed logins from one address block further attempts for 15 minutes. Behind a reverse proxy, all visitors share this limit. Restarting the container clears it.
 - Uploaded files are restricted to allowed extensions; path traversal is prevented server-side.
 - Change the default password before putting the app on your network.
 - `data/backup-config.json` contains S3/R2 credentials — never commit it; it is excluded from the image.

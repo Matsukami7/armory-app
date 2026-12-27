@@ -51,7 +51,7 @@ const cfg = loadConfig();
     <div class="card" style="padding:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
       <div>
         <div style="font-size:0.875rem;font-weight:600;color:var(--text)">Run Backup Now</div>
-        <div style="font-size:0.75rem;color:var(--text-muted)">Sends the current database to all configured destinations.</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">Sends the current database, plus any new photos, videos and documents, to all configured destinations.</div>
       </div>
       <button id="backup-btn" class="btn btn-primary" {cfg.destinations.length === 0 ? 'disabled' : ''}>
         Backup Now

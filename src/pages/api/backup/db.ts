@@ -1,26 +1,16 @@
 import type { APIRoute } from 'astro';
-import { resolve } from 'path';
-import { createReadStream, statSync, existsSync } from 'fs';
-import { Readable } from 'stream';
+import { snapshotDatabase } from '../../../lib/backup';
 
 export const GET: APIRoute = async () => {
-  const dbPath = process.env.DB_PATH ?? resolve(process.cwd(), 'data/armory.db');
-  if (!existsSync(dbPath)) {
-    return new Response('Database not found', { status: 404 });
-  }
-
-  const stat = statSync(dbPath);
+  const body = await snapshotDatabase();
   const date = new Date().toISOString().split('T')[0];
-  const filename = `armory-backup-${date}.db`;
 
-  const nodeStream = createReadStream(dbPath);
-  const webStream = Readable.toWeb(nodeStream) as ReadableStream;
-
-  return new Response(webStream, {
+  return new Response(new Uint8Array(body), {
     headers: {
       'Content-Type': 'application/octet-stream',
-      'Content-Disposition': `attachment; filename="${filename}"`,
-      'Content-Length': stat.size.toString(),
+      'Content-Disposition': `attachment; filename="armory-backup-${date}.db"`,
+      'Content-Length': body.length.toString(),
+      'Cache-Control': 'no-store',
     },
   });
 };
