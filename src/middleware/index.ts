@@ -16,12 +16,14 @@ function isFormLike(contentType: string | null): boolean {
 // socket + Host header, which is wrong behind a TLS-terminating reverse proxy (the
 // Node process only ever sees plain HTTP). We replicate the check here but trust the
 // ORIGIN env var as the source of truth when set, matching what this app has always
-// told self-hosters to configure.
+// told self-hosters to configure. Without ORIGIN we fall back to the Host header the
+// browser used: since Astro 7, url.origin is always localhost unless allowedDomains is set.
 function checkOrigin(request: Request, url: URL): boolean {
   if (SAFE_METHODS.includes(request.method)) return true;
   if (!isFormLike(request.headers.get('content-type'))) return true;
 
-  const trustedOrigin = process.env.ORIGIN || url.origin;
+  const host = request.headers.get('host') ?? url.host;
+  const trustedOrigin = process.env.ORIGIN || `${url.protocol}//${host}`;
   return request.headers.get('origin') === trustedOrigin;
 }
 
