@@ -388,7 +388,7 @@ ARMORY_PASSWORD=changeme npm run dev
 
 | Layer | Choice |
 |---|---|
-| Framework | [Astro](https://astro.build) v6, SSR |
+| Framework | [Astro](https://astro.build) v7, SSR |
 | Styles | [Tailwind CSS v4](https://tailwindcss.com) |
 | Database | SQLite via [Drizzle ORM](https://orm.drizzle.team) + [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) |
 | Runtime | Node.js 22 |
