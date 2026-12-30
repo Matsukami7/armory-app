@@ -28,5 +28,14 @@
     "@types/better-sqlite3": "^7.6.13",
     "drizzle-kit": "^0.31.10",
     "tsx": "^4.22.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    },
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.4"
+    }
   }
 }
