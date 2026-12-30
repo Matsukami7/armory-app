@@ -4,6 +4,13 @@ All notable changes to Armory are documented here.
 
 ---
 
+## [1.9.1] — 2026-12-29
+
+### Security
+- **Updated three indirect dependencies** (`domutils`, `css-what` and `esbuild`) to clear all open security advisories in Armory's dependencies. No features or settings change.
+
+---
+
 ## [1.9.0] — 2026-12-27
 
 **Everyone is signed out once by this update.** If a script calls Armory with a saved session cookie, give it a new one; sessions now end after 30 days.
